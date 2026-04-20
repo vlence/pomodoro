@@ -1,0 +1,166 @@
+document.addEventListener('DOMContentLoaded', main)
+
+const log = console
+const s = 1 // one second
+const m = 60 * s
+
+class Pomodoro extends EventTarget {
+    currentTask = -1
+
+    tasksPerSession = 1
+    taskDurationMins = 10 / 60
+
+    breakMins = 10 / 60
+    longBreakMins = 10 / 60
+
+    secsRemaining = 0 // The time remaining for the current task/break
+
+    /** @type {number?} */
+    interval = null
+
+    constructor() {
+        super()
+        this.reset()
+    }
+
+    reset() {
+        this.started = false
+        this.secsRemaining = (this.taskDurationMins * m)
+    }
+
+    start() {
+        this.addEventListener('taskComplete', this.onTaskComplete)
+        this.addEventListener('breakComplete', this.onBreakComplete)
+        this.addEventListener('longBreakComplete', this.onLongBreakComplete)
+        this.startSession()
+        this.started = true
+        this.dispatchEvent(new CustomEvent('start'))
+    }
+
+    stop() {
+        this.removeEventListener('taskComplete', this.onTaskComplete)
+        this.removeEventListener('breakComplete', this.onBreakComplete)
+        this.removeEventListener('longBreakComplete', this.onLongBreakComplete)
+        clearInterval(this.interval)
+        this.reset()
+        this.started = false
+        this.dispatchEvent(new CustomEvent('stop'))
+    }
+
+    onTaskComplete = () => {
+        if (this.currentTask == 0) {
+            this.startLongBreak()
+        }
+        else {
+            this.startBreak()
+        }
+
+        this.currentTask--
+    }
+
+    onBreakComplete = () => {
+        this.startTask()
+    }
+
+    onLongBreakComplete = () => {
+        this.dispatchEvent(new CustomEvent('complete'))
+        this.stop()
+    }
+
+    startSession() {
+        this.currentTask = this.tasksPerSession - 1
+        this.startTask()
+    }
+
+    startTask() {
+        this.startInterval(this.taskDurationMins * m, 'task', 'taskComplete')
+    }
+
+    startBreak() {
+        this.startInterval(this.breakMins * m, 'break', 'breakComplete')
+    }
+
+    startLongBreak() {
+        this.startInterval(this.longBreakMins * m, 'longBreak', 'longBreakComplete')
+    }
+
+    startInterval(secsRemaining, startEvent, completeEvent) {
+        this.secsRemaining = secsRemaining
+        this.interval = setInterval(() => {
+            this.secsRemaining--
+
+            if (this.secsRemaining == 0) {
+                clearInterval(this.interval)
+                this.dispatchEvent(new CustomEvent(completeEvent))
+            }
+        }, 1000)
+
+        this.dispatchEvent(new CustomEvent(startEvent))
+    }
+}
+
+function main() {
+    /** @type {HTMLSpanElement} */
+    const minsSpan = document.getElementById('mins')
+    /** @type {HTMLSpanElement} */
+    const secsSpan = document.getElementById('secs')
+    /** @type {HTMLButtonElement} */
+    const startBtn = document.getElementById('startBtn')
+
+    const pomodoro = new Pomodoro()
+    window.pomodoro = pomodoro
+
+    function renderTimer() {
+        const remaining = pomodoro.secsRemaining
+        const mins = Math.trunc(remaining / m)
+        const secs = remaining % m
+        
+        minsSpan.textContent = mins.toString(10).padStart(2, '0')
+        secsSpan.textContent = secs.toString(10).padStart(2, '0')
+    }
+
+    renderTimer()
+
+    let started = false
+
+    /** @type {number?} */
+    let frame
+
+    pomodoro.addEventListener('start', () => {
+        started = true
+
+        frame = requestAnimationFrame(function render() {
+            renderTimer()
+            frame = requestAnimationFrame(render)
+        })
+
+        log.info('pomodoro started')
+    })
+
+    pomodoro.addEventListener('stop', () => {
+        started = false
+        cancelAnimationFrame(frame)
+
+        log.info('pomodoro stopped')
+    })
+
+    pomodoro.addEventListener('task', () => log.info('task started'))
+    pomodoro.addEventListener('taskComplete', () => log.info('task complete'))
+
+    pomodoro.addEventListener('break', () => log.info('break started'))
+    pomodoro.addEventListener('breakComplete', () => log.info('break complete'))
+
+    pomodoro.addEventListener('longBreak', () => log.info('longBreak started'))
+    pomodoro.addEventListener('longBreakComplete', () => log.info('longBreak complete'))
+
+    pomodoro.addEventListener('complete', () => log.info('session stopped'))
+
+    startBtn.addEventListener('click', () => {
+        if (started) {
+            pomodoro.stop()
+        }
+        else {
+            pomodoro.start()
+        }
+    })
+}
