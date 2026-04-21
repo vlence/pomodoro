@@ -153,6 +153,13 @@ function main() {
                 elem.disabled = true
             }
         }
+        else {
+            // in case settings is hidden show it and report
+            // the form errors
+            form.classList.remove('hidden')
+            form.classList.add('grid')
+            form.reportValidity()
+        }
     })
 
     stopBtn.addEventListener('click', () => {
