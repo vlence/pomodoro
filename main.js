@@ -106,6 +106,10 @@ function main() {
     const secsSpan = document.getElementById('secs')
     /** @type {HTMLButtonElement} */
     const startBtn = document.getElementById('startBtn')
+    /** @type {HTMLButtonElement} */
+    const stopBtn = document.getElementById('stopBtn')
+    /** @type {HTMLButtonElement} */
+    const settingsBtn = document.getElementById('settingsBtn')
     /** @type {HTMLFormElement} */
     const form = document.getElementById('settings')
 
@@ -138,55 +142,46 @@ function main() {
         pomodoro.reset()
     }
 
+    startBtn.addEventListener('click', () => {
+        if (form.reportValidity()) {
+            applySettings()
+            pomodoro.start()
+            stopBtn.classList.remove('hidden')
+            startBtn.classList.add('hidden')
+        }
+    })
+
+    stopBtn.addEventListener('click', () => {
+        startBtn.classList.remove('hidden')
+        stopBtn.classList.add('hidden')
+        pomodoro.stop()
+    })
+
+    settingsBtn.addEventListener('click', () => {
+        form.classList.toggle('hidden')
+        form.classList.toggle('grid')
+    })
+
     form.addEventListener('submit', (evt) => {
         evt.preventDefault()
         applySettings()
         renderTimer()
     })
 
-    let started = false
-
     /** @type {number?} */
     let frame
 
     pomodoro.addEventListener('start', () => {
-        started = true
-
         frame = requestAnimationFrame(function render() {
             renderTimer()
             frame = requestAnimationFrame(render)
         })
 
-        log.info('pomodoro started')
     })
 
     pomodoro.addEventListener('stop', () => {
-        started = false
         cancelAnimationFrame(frame)
-
-        log.info('pomodoro stopped')
-    })
-
-    pomodoro.addEventListener('task', () => log.info('task started'))
-    pomodoro.addEventListener('taskComplete', () => log.info('task complete'))
-
-    pomodoro.addEventListener('break', () => log.info('break started'))
-    pomodoro.addEventListener('breakComplete', () => log.info('break complete'))
-
-    pomodoro.addEventListener('longBreak', () => log.info('longBreak started'))
-    pomodoro.addEventListener('longBreakComplete', () => log.info('longBreak complete'))
-
-    pomodoro.addEventListener('complete', () => log.info('session stopped'))
-
-    startBtn.addEventListener('click', () => {
-        if (started) {
-            pomodoro.stop()
-        }
-        else {
-            if (form.reportValidity()) {
-                applySettings()
-                pomodoro.start()
-            }
-        }
+        pomodoro.reset()
+        renderTimer()
     })
 }

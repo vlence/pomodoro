@@ -1,20 +1,25 @@
 {
-  "name": "pomodoro",
-  "version": "1.0.0",
-  "description": "",
-  "main": "main.js",
-  "scripts": {
-    "start": "python3 -m http.server"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/vlence/pomodoro.git"
-  },
-  "keywords": [],
-  "author": "",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/vlence/pomodoro/issues"
-  },
-  "homepage": "https://github.com/vlence/pomodoro#readme"
+    "name": "pomodoro",
+    "version": "1.0.0",
+    "description": "",
+    "main": "main.js",
+    "scripts": {
+        "css": "npx @tailwindcss/cli -i ./main.css -o ./styles.css --watch",
+        "start": "python3 -m http.server"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/vlence/pomodoro.git"
+    },
+    "keywords": [],
+    "author": "",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/vlence/pomodoro/issues"
+    },
+    "homepage": "https://github.com/vlence/pomodoro#readme",
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.2.4",
+        "tailwindcss": "^4.2.4"
+    }
 }
