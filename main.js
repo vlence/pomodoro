@@ -148,6 +148,10 @@ function main() {
             pomodoro.start()
             stopBtn.classList.remove('hidden')
             startBtn.classList.add('hidden')
+            
+            for (const elem of form.elements) {
+                elem.disabled = true
+            }
         }
     })
 
@@ -155,6 +159,10 @@ function main() {
         startBtn.classList.remove('hidden')
         stopBtn.classList.add('hidden')
         pomodoro.stop()
+
+        for (const elem of form.elements) {
+            elem.disabled = false
+        }
     })
 
     settingsBtn.addEventListener('click', () => {

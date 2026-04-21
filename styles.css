@@ -9,6 +9,7 @@
       "Courier New", monospace;
     --color-stone-100: oklch(97% 0.001 106.424);
     --color-stone-200: oklch(92.3% 0.003 48.717);
+    --color-stone-400: oklch(70.9% 0.01 56.259);
     --color-stone-900: oklch(21.6% 0.006 56.043);
     --color-stone-950: oklch(14.7% 0.004 49.25);
     --spacing: 0.25rem;
@@ -305,10 +306,36 @@
   .text-stone-950 {
     color: var(--color-stone-950);
   }
+  .hover\:cursor-not-allowed {
+    &:hover {
+      @media (hover: hover) {
+        cursor: not-allowed;
+      }
+    }
+  }
   .hover\:cursor-pointer {
     &:hover {
       @media (hover: hover) {
         cursor: pointer;
+      }
+    }
+  }
+  .disabled\:bg-stone-200 {
+    &:disabled {
+      background-color: var(--color-stone-200);
+    }
+  }
+  .disabled\:bg-stone-400 {
+    &:disabled {
+      background-color: var(--color-stone-400);
+    }
+  }
+  .disabled\:hover\:cursor-not-allowed {
+    &:disabled {
+      &:hover {
+        @media (hover: hover) {
+          cursor: not-allowed;
+        }
       }
     }
   }
@@ -365,6 +392,13 @@
   .dark\:text-stone-200 {
     @media (prefers-color-scheme: dark) {
       color: var(--color-stone-200);
+    }
+  }
+  .disabled\:dark\:bg-stone-200 {
+    &:disabled {
+      @media (prefers-color-scheme: dark) {
+        background-color: var(--color-stone-200);
+      }
     }
   }
 }
