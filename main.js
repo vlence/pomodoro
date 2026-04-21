@@ -7,11 +7,11 @@ const m = 60 * s
 class Pomodoro extends EventTarget {
     currentTask = -1
 
-    tasksPerSession = 4
-    taskDurationMins = 15
+    tasksPerSession = 0
+    taskDurationMins = 0
 
-    breakMins = 5
-    longBreakMins = 20
+    breakMins = 0
+    longBreakMins = 0
 
     secsRemaining = 0 // The time remaining for the current task/break
 
@@ -43,6 +43,7 @@ class Pomodoro extends EventTarget {
         clearInterval(this.interval)
         this.reset()
         this.started = false
+        this.currentTask = -1
         this.dispatchEvent(new CustomEvent('stop'))
     }
 
@@ -120,7 +121,28 @@ function main() {
         secsSpan.textContent = secs.toString(10).padStart(2, '0')
     }
 
-    renderTimer()
+    /** @type {HTMLInputElement} */
+    const tasksPerSessionInput = form.elements['tasksPerSession']
+    /** @type {HTMLInputElement} */
+    const taskDurationInput = form.elements['taskDuration']
+    /** @type {HTMLInputElement} */
+    const shortBreakInput = form.elements['shortBreakDuration']
+    /** @type {HTMLInputElement} */
+    const longBreakInput = form.elements['longBreakDuration']
+
+    function applySettings() {
+        pomodoro.tasksPerSession = parseInt(tasksPerSessionInput.value)
+        pomodoro.taskDurationMins = parseInt(taskDurationInput.value)
+        pomodoro.breakMins = parseInt(shortBreakInput.value)
+        pomodoro.longBreakMins = parseInt(longBreakInput.value)
+        pomodoro.reset()
+    }
+
+    form.addEventListener('submit', (evt) => {
+        evt.preventDefault()
+        applySettings()
+        renderTimer()
+    })
 
     let started = false
 
@@ -166,33 +188,5 @@ function main() {
                 pomodoro.start()
             }
         }
-    })
-
-    /** @type {HTMLInputElement} */
-    const tasksPerSessionInput = form.elements['tasksPerSession']
-    /** @type {HTMLInputElement} */
-    const taskDurationInput = form.elements['taskDuration']
-    /** @type {HTMLInputElement} */
-    const shortBreakInput = form.elements['shortBreakDuration']
-    /** @type {HTMLInputElement} */
-    const longBreakInput = form.elements['longBreakDuration']
-
-    tasksPerSessionInput.value = pomodoro.tasksPerSession
-    taskDurationInput.value = pomodoro.taskDurationMins
-    shortBreakInput.value = pomodoro.breakMins
-    longBreakInput.value = pomodoro.longBreakMins
-
-    function applySettings() {
-        pomodoro.tasksPerSession = parseInt(tasksPerSessionInput.value)
-        pomodoro.taskDurationMins = parseInt(taskDurationInput.value)
-        pomodoro.breakMins = parseInt(shortBreakInput.value)
-        pomodoro.longBreakMins = parseInt(longBreakInput.value)
-        pomodoro.reset()
-    }
-
-    form.addEventListener('submit', (evt) => {
-        evt.preventDefault()
-        applySettings()
-        renderTimer()
     })
 }
