@@ -8,7 +8,9 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-stone-100: oklch(97% 0.001 106.424);
+    --color-stone-200: oklch(92.3% 0.003 48.717);
     --color-stone-900: oklch(21.6% 0.006 56.043);
+    --color-stone-950: oklch(14.7% 0.004 49.25);
     --spacing: 0.25rem;
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
@@ -256,6 +258,9 @@
   .rounded-3xl {
     border-radius: var(--radius-3xl);
   }
+  .bg-stone-200 {
+    background-color: var(--color-stone-200);
+  }
   .bg-stone-900 {
     background-color: var(--color-stone-900);
   }
@@ -294,6 +299,12 @@
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
+  .text-stone-900 {
+    color: var(--color-stone-900);
+  }
+  .text-stone-950 {
+    color: var(--color-stone-950);
+  }
   .hover\:cursor-pointer {
     &:hover {
       @media (hover: hover) {
@@ -329,6 +340,31 @@
   .landscape\:pb-20 {
     @media (orientation: landscape) {
       padding-bottom: calc(var(--spacing) * 20);
+    }
+  }
+  .dark\:bg-stone-200 {
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-stone-200);
+    }
+  }
+  .dark\:bg-stone-900 {
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-stone-900);
+    }
+  }
+  .dark\:bg-stone-950 {
+    @media (prefers-color-scheme: dark) {
+      background-color: var(--color-stone-950);
+    }
+  }
+  .dark\:text-stone-100 {
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-stone-100);
+    }
+  }
+  .dark\:text-stone-200 {
+    @media (prefers-color-scheme: dark) {
+      color: var(--color-stone-200);
     }
   }
 }
