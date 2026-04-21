@@ -14,6 +14,36 @@
             <span id="secs">00</span>
         </div>
         <button id="startBtn">Start/Stop</button>
+
+        <form id="settings">
+            <div>
+                <label>
+                    Tasks per session
+                    <input type="number" name="tasksPerSession" min="1" required>
+                </label>
+            </div>
+            <div>
+                <label>
+                    Task duration (minutes)
+                    <input type="number" name="taskDuration" min="15" required>
+                </label>
+            </div>
+            <div>
+                <label>
+                    Short break duration (minutes)
+                    <input type="number" name="shortBreakDuration" min="5" required>
+                </label>
+            </div>
+            <div>
+                <label>
+                    Long break duration (minutes)
+                    <input type="number" name="longBreakDuration" min="20" required>
+                </label>
+            </div>
+            <div>
+                <button type="submit">Apply</button>
+            </div>
+        </form>
     </main>
 </body>
 </html>
